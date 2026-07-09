@@ -1,7 +1,11 @@
-import { useCallback, useMemo, useState, type JSX } from "react";
+import { useEffect, useRef, type JSX } from "react";
 import { typecheckProjects, type Project } from "./components/utils";
 import rawconfig from "./data/coding_projects.json";
 import { BottomProjectInfoCard, RegularInfoTitleCard, RegularProjectInfoCard, TopProjectInfoCard } from "./components/projectInfoCard";
+import ProjectCarousel from "./components/projectCarousel";
+import type { ButtonCarouselInstance } from "button-carousel";
+// import { type ButtonCarouselInstance, type ButtonCarouselOptions } from "button-carousel"
+// import ProjectCarousel from "./components/projectCarousel";
 
 
 export function Code() {
@@ -35,6 +39,27 @@ function CodingProjectCard({ project }: { project: Project }) {
         throw new Error("Project technologies is undefined");
     }
 
+    const carouselContainerRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (!carouselContainerRef.current) return;
+
+        // Clear old carousel content if project changes
+        carouselContainerRef.current.innerHTML = "";
+
+        const carouselInstance: ButtonCarouselInstance = ProjectCarousel({
+            items: project.images,
+            initialIndex: 0,
+            container: carouselContainerRef.current,
+        });
+
+        return () => {
+            carouselInstance.destroy?.();
+            carouselContainerRef.current?.replaceChildren();
+        };
+    }, [project.images]);
+
+    //const carouselInstance: ButtonCarouselInstance = ProjectCarousel(imageConfig);
 
     return (
         <div className="center">
@@ -43,9 +68,7 @@ function CodingProjectCard({ project }: { project: Project }) {
                 {project.technologies.join(", ")}
             </RegularInfoTitleCard>
             <RegularProjectInfoCard handleClick={() => (project)} >
-                <div className="flex justify-center">
-                    <ProjectCarousel images={project.images} />
-                </div>
+                <div className="flex justify-center" ref={carouselContainerRef} />
             </RegularProjectInfoCard>
             <RegularInfoTitleCard title="Description:" description={project.description as { type: "tailwind"; content: { type: "text"; value: string; }[]; }} handleClick={() => (project)} children={undefined} >
             </RegularInfoTitleCard>
@@ -57,86 +80,3 @@ function CodingProjectCard({ project }: { project: Project }) {
     );
 }
 
-
-type ImgItem = { url: string; alt: string };
-
-export default function ProjectCarousel({
-    images,
-    height = 400, // px window size; set to 400 by default
-    width = "100%", // default width set to 100%
-}: {
-    images: ImgItem[];
-    height?: number;
-    width?: string | number;
-}) {
-    const [i, setI] = useState(0);
-
-    // Robust URL resolver for Vite base paths and absolute URLs
-    const resolveUrl = useCallback((url: string) => {
-        const BASE = import.meta.env.BASE_URL ?? "/";
-        if (/^(https?:|data:|blob:)/i.test(url)) return url;             // absolute
-        if (url.startsWith(BASE)) return url;                            // already based
-        if (url.startsWith("/")) return BASE + url.slice(1);             // root → base-root
-        return BASE + url;                                               // relative → base-relative
-    }, []);
-
-    const total: number = images.length;
-    const show: ImgItem | null = useMemo(() => images[i] ?? null, [images, i]);
-
-    const prev: () => void = () => setI((n) => (n - 1 + total) % total);
-    const next: () => void = () => setI((n) => (n + 1) % total);
-
-    if (!total) return null;
-
-    return (
-        <div
-            className="justify-center inline-flex items-center gap-1 select-none"
-            onKeyDown={(e) => {
-                if (e.key === "ArrowLeft") prev();
-                if (e.key === "ArrowRight") next();
-            }}
-            tabIndex={0}
-            aria-label="Image carousel"
-            style={{ height: height, width: width }}
-        >
-            {total > 1 && (
-                <button
-                    type="button"
-                    onClick={prev}
-                    className={`h-full w-10 bg-[#4C4848] hover:bg-black text-white disabled:bg-[#B5B1B1] disabled:cursor-not-allowed`}
-                    aria-label="Previous image"
-                    disabled={i === 0}
-                >
-                    ‹
-                </button>
-            )}
-
-            <div
-                className="relative overflow-hidden rounded"
-                style={{ height: height, width: width }}
-            >
-                {show && (
-                    <img
-                        key={i}
-                        src={resolveUrl(show.url)}
-                        alt={show.alt}
-                        className="absolute inset-0 w-full h-full object-contain"
-                        draggable={false}
-                    />
-                )}
-            </div>
-
-            {total > 1 && (
-                <button
-                    type="button"
-                    onClick={next}
-                    className={`h-full w-10 bg-[#4C4848] hover:bg-black text-white disabled:bg-[#B5B1B1] disabled:cursor-not-allowed`}
-                    aria-label="Next image"
-                    disabled={i === total - 1}
-                >
-                    ›
-                </button>
-            )}
-        </div>
-    );
-}

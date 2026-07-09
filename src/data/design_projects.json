@@ -35,27 +35,33 @@
         },
         "images": [
             {
-                "url": "assets/images/designing/friendship/friendship_poster.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/friendship_poster.png",
                 "alt": "poster of friendSHIP app design"
             },
             {
-                "url": "assets/images/designing/friendship/home_screen.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/home_screen.png",
                 "alt": "home screen of friendSHIP app design"
             },
             {
-                "url": "assets/images/designing/friendship/Sticker_board.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/Sticker_board.png",
                 "alt": "sticker board screen of friendSHIP app design, completely blank but has vibrant photos of popular characters as stickers"
             },
             {
-                "url": "assets/images/designing/friendship/meetup.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/meetup.png",
                 "alt": "meetup screen of friendSHIP app design, shows a the people closing in on a dock or location to meet"
             },
             {
-                "url": "assets/images/designing/friendship/milestones.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/milestones.png",
                 "alt": "milestones screen of friendSHIP app design, shows a timeline of user achievements and goals, minimalistic with bubbles and arrows with a fun stick figure ship"
             },
             {
-                "url": "assets/images/designing/friendship/First_milestone.png",
+                "type": "image",
+                "src": "assets/images/designing/friendship/First_milestone.png",
                 "alt": "first milestone, a fun minimalist design with arrows and bubbles with an X that marks a"
             }
         ],
@@ -116,31 +122,38 @@
         },
         "images": [
             {
-                "url": "assets/images/designing/intake_form/quick_overlay.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/quick_overlay.png",
                 "alt": "Multiple screens on a black background, showing a quick overlay of the intake form design"
             },
             {
-                "url": "assets/images/designing/intake_form/Intro Page (main).png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/Intro Page (main).png",
                 "alt": "Logo of Lynwood Food Bank with a clean and simple introduction page design, text emphasizes that information is confidential and won't be shared"
             },
             {
-                "url": "assets/images/designing/intake_form/page_one.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/page_one.png",
                 "alt": "Personal information page of the intake form design, clean and simple with 3 fields to identify first name, last name, and date of birth"
             },
             {
-                "url": "assets/images/designing/intake_form/page_two.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/page_two.png",
                 "alt": "This page is all about the group members in the household. Clean with a multiple choice and large buttons. And a giant table collecting first, last name, date of birth."
             },
             {
-                "url": "assets/images/designing/intake_form/page_three.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/page_three.png",
                 "alt": "takes all the dietary restrictions and allergies of the household members. Clean and simple with a table to collect dietary restrictions, gauge severity, a notes section, and culinary preferences in a drop down"
             },
             {
-                "url": "assets/images/designing/intake_form/page_four.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/page_four.png",
                 "alt": "This page collects miscellaneous information for not as intuitive services. Such as offering diapers and dog and cat food. With big buttons."
             },
             {
-                "url": "assets/images/designing/intake_form/submit_page.png",
+                "type": "image",
+                "src": "assets/images/designing/intake_form/submit_page.png",
                 "alt": "This page is the final submit page with the TEFAP agreement, multiple checks to ensure the user understands information is suppose to be truthful, and a big green submit button"
             }
         ],
@@ -203,15 +216,18 @@
         },
         "images": [
             {
-                "url": "assets/images/twirlingbits/CollectingBits.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/CollectingBits.gif",
                 "alt": "A window showing star bits being collected, with a counter at the top right increasing as the bits are collected"
             },
             {
-                "url": "assets/images/twirlingbits/WindowFullOfBits.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/WindowFullOfBits.gif",
                 "alt": "A window full of twirling star bits"
             },
             {
-                "url": "assets/images/twirlingbits/PhoneScreen.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/PhoneScreen.gif",
                 "alt": "A phone screen showing star bits being collected, with a counter at the top right increasing as the bits are collected"
             }
         ],

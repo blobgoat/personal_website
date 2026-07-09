@@ -44,31 +44,38 @@
         ],
         "images": [
             {
-                "url": "assets/images/unyieldingFlapjack/Logo_cropped.png",
+                "type": "image",
+                "src": "assets/images/unyieldingFlapjack/Logo_cropped.png",
                 "alt": "Title screen for “Unyielding Flapjack,” showing a fantasy kitchen scene with a large plush chef character, a frying pan, ingredients, an open recipe book, and a banner displaying the game title in red text."
             },
             {
-                "url": "assets/images/unyieldingFlapjack/orderRecieved.gif",
+                "type": "gif",
+                "src": "assets/images/unyieldingFlapjack/orderRecieved.gif",
                 "alt": "A GIF showing a giant bolder thrown from a hot airballoon hitting the table with an order ticket pinned onto it."
             },
             {
-                "url": "assets/images/unyieldingFlapjack/mixing.gif",
+                "type": "gif",
+                "src": "assets/images/unyieldingFlapjack/mixing.gif",
                 "alt": "A GIF showing a player mixing ingredients inside the game"
             },
             {
-                "url": "assets/images/unyieldingFlapjack/SuccessfulFlip.gif",
+                "type": "gif",
+                "src": "assets/images/unyieldingFlapjack/SuccessfulFlip.gif",
                 "alt": "A GIF showing a successful pancake flip in the game"
             },
             {
-                "url": "assets/images/unyieldingFlapjack/failurewaffle.gif",
+                "type": "gif",
+                "src": "assets/images/unyieldingFlapjack/failurewaffle.gif",
                 "alt": "A GIF showing a player attempting to flip a pancake but it falls out of the pan hitting the table, turning into a waffle."
             },
             {
-                "url": "assets/images/unyieldingFlapjack/ThrowingPancake.gif",
+                "type": "gif",
+                "src": "assets/images/unyieldingFlapjack/ThrowingPancake.gif",
                 "alt": "A GIF showing a player successfully hurling a pancake order to a hot air balloon with customers in it."
             },
             {
-                "url": "assets/images/unyieldingFlapjack/milknbutter.png",
+                "type": "image",
+                "src": "assets/images/unyieldingFlapjack/milknbutter.png",
                 "alt": "A screenshot showing the milk and butter ingredients in the game"
             }
         ],

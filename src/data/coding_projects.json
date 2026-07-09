@@ -35,11 +35,13 @@
         },
         "images": [
             {
-                "url": "assets/images/coding/DC_home.png",
+                "type": "image",
+                "src": "assets/images/coding/DC_home.png",
                 "alt": "Home screen with name and date at top, which below shows a list of diary cards representing each week"
             },
             {
-                "url": "assets/images/coding/skill_screen.png",
+                "type": "image",
+                "src": "assets/images/coding/skill_screen.png",
                 "alt": "User interface of the skill screen where the user hits check boxes to indicate completion of skills"
             }
         ],
@@ -106,7 +108,8 @@
         },
         "images": [
             {
-                "url": "assets/images/coding/personal_website_home.png",
+                "type": "image",
+                "src": "assets/images/coding/personal_website_home.png",
                 "alt": "Personal Website home page screenshot"
             }
         ],
@@ -163,11 +166,13 @@
         },
         "images": [
             {
-                "url": "assets/images/coding/CNN_predict_mRNA/top_10_genes.png",
+                "type": "image",
+                "src": "assets/images/coding/CNN_predict_mRNA/top_10_genes.png",
                 "alt": "Training and validation loss graph over several epochs, some stopped early due to early stopping in place. Shows a decreasing trend in both training and validation loss."
             },
             {
-                "url": "assets/images/coding/CNN_predict_mRNA/top10genesTable.png",
+                "type": "image",
+                "src": "assets/images/coding/CNN_predict_mRNA/top10genesTable.png",
                 "alt": "AUC results of the model, showing the top 10 genes with the highest AUC scores, along with their accuracy."
             }
         ],
@@ -229,15 +234,18 @@
         },
         "images": [
             {
-                "url": "assets/images/twirlingbits/CollectingBits.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/CollectingBits.gif",
                 "alt": "A window showing star bits being collected, with a counter at the top right increasing as the bits are collected"
             },
             {
-                "url": "assets/images/twirlingbits/WindowFullOfBits.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/WindowFullOfBits.gif",
                 "alt": "A window full of twirling star bits"
             },
             {
-                "url": "assets/images/twirlingbits/PhoneScreen.gif",
+                "type": "gif",
+                "src": "assets/images/twirlingbits/PhoneScreen.gif",
                 "alt": "A phone screen showing star bits being collected, with a counter at the top right increasing as the bits are collected"
             }
         ],

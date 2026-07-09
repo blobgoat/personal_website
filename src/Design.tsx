@@ -1,8 +1,9 @@
-import type { JSX } from "react";
-import ProjectCarousel from "./Code";
+import { useEffect, useRef, type JSX } from "react";
 import { BottomProjectInfoCard, RegularInfoTitleCard, RegularProjectInfoCard, TopProjectInfoCard } from "./components/projectInfoCard";
 import rawconfig from "./data/design_projects.json";
 import { typecheckProjects, type Project } from "./components/utils";
+import type { ButtonCarouselInstance } from "button-carousel";
+import ProjectCarousel from "./components/projectCarousel";
 
 
 export function Design() {
@@ -36,6 +37,26 @@ function DesignProjectCard({ project }: { project: Project }) {
         throw new Error("Project skills is undefined");
     }
 
+    const carouselContainerRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (!carouselContainerRef.current) return;
+
+        // Clear old carousel content if project changes
+        carouselContainerRef.current.innerHTML = "";
+
+        const carouselInstance: ButtonCarouselInstance = ProjectCarousel({
+            items: project.images,
+            initialIndex: 0,
+            container: carouselContainerRef.current,
+        });
+
+        return () => {
+            carouselInstance.destroy?.();
+            carouselContainerRef.current?.replaceChildren();
+        };
+    }, [project.images]);
+
 
     return (
         <div className="center">
@@ -44,9 +65,7 @@ function DesignProjectCard({ project }: { project: Project }) {
                 {project.skills.join(", ")}
             </RegularInfoTitleCard>
             <RegularProjectInfoCard handleClick={() => (project)} >
-                <div className="flex justify-center">
-                    <ProjectCarousel images={project.images} />
-                </div>
+                <div className="flex justify-center" ref={carouselContainerRef} />
             </RegularProjectInfoCard>
             <RegularInfoTitleCard title="Description:" description={project.description as { type: "tailwind"; content: { type: "text"; value: string; }[]; }} handleClick={() => (project)} children={undefined} >
             </RegularInfoTitleCard>

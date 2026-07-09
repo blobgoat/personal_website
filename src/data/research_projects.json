@@ -35,19 +35,23 @@
         },
         "images": [
             {
-                "url": "assets/images/research/shoreline_uw_symposium/shoreline_group_photo.png",
+                "type": "image",
+                "src": "assets/images/research/shoreline_uw_symposium/shoreline_group_photo.png",
                 "alt": "A group of Shoreline community college students dressed in formal attire surrounded by poster presentations."
             },
             {
-                "url": "assets/images/research/shoreline_uw_symposium/control_problem.png",
+                "type": "image",
+                "src": "assets/images/research/shoreline_uw_symposium/control_problem.png",
                 "alt": "Slide presentation: In the movie The Matrix- computer overlords have taken over humanity trapping them in a simulation to maximize human happiness. This illustrates the control problem. Specifically: The problem of controlling Superintelligent Algorithms acting unaligned with human interests."
             },
             {
-                "url": "assets/images/research/shoreline_uw_symposium/intelligence_progression.png",
+                "type": "image",
+                "src": "assets/images/research/shoreline_uw_symposium/intelligence_progression.png",
                 "alt": "Narrow AI is Expert like systems with single domain abilities like Stockfish: the chess solving algorithm. General AI is theoretical, but it can perform well on all tasks. In between these two states is superintelligence, the theoretical catastrophe that results when AI becomes highly intelligent in some domains."
             },
             {
-                "url": "assets/images/research/shoreline_uw_symposium/Introduction_slide.png",
+                "type": "image",
+                "src": "assets/images/research/shoreline_uw_symposium/Introduction_slide.png",
                 "alt": "Hello, my name is Jacob Seaman. A Computer Science major. My mentor: Lauren V Bryant. You can find me at: linkedin.com/in/jacob-seaman-096536220"
             }
         ],
@@ -113,19 +117,23 @@
         },
         "images": [
             {
-                "url": "assets/images/research/gamification/finished_poster.png",
+                "type": "image",
+                "src": "assets/images/research/gamification/finished_poster.png",
                 "alt": "Poster, explore on figma link for design if image failed to load. Or read my most recent literature if interested in content."
             },
             {
-                "url": "assets/images/research/gamification/presenting_at_uw_symposium.png",
+                "type": "image",
+                "src": "assets/images/research/gamification/presenting_at_uw_symposium.png",
                 "alt": "Presenting at UW symposium"
             },
             {
-                "url": "assets/images/research/gamification/research_survey_screenshot_1.png",
+                "type": "image",
+                "src": "assets/images/research/gamification/research_survey_screenshot_1.png",
                 "alt": "Screen shot of research survey"
             },
             {
-                "url": "assets/images/research/gamification/research_survey_screenshot_2.png",
+                "type": "image",
+                "src": "assets/images/research/gamification/research_survey_screenshot_2.png",
                 "alt": "Screen shot of research survey"
             }
         ],
