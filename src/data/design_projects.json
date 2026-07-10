@@ -253,5 +253,86 @@
             "Web Animation",
             "TypeScript"
         ]
+    },
+    {
+        "date": "2026-07-08T00:00:00Z",
+        "title": "Button Carousel Interaction Design",
+        "description": {
+            "type": "tailwind",
+            "content": [
+                {
+                    "type": "text",
+                    "value": "Designed around UI/UX principles, Button Carousel is a reusable TypeScript npm package that improve content discovery, user control, visual feedback, and responsive interaction. It supports images, GIFs, and videos in both the primary preview and navigation controls."
+                },
+                {
+                    "type": "list",
+                    "style": "bullet",
+                    "items": [
+                        {
+                            "type": "text",
+                            "value": "**User control and freedom**: Button-based navigation gives users direct control over which item is displayed instead of relying on automatic movement or scroll-based interaction."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Recognition over recall**: Media thumbnails allow users to visually assess whether an image is relevant or interesting, allowing them to skip without maximizing it."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Affordances**: Through shaders providing a clear visual hierarchy along with hover effects and animation, button carousel provides visual cues about its interactive nature."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Responsive design**: The carousel adapts its preview area and navigation controls to the dimensions of its container, maintaining a consistent layout across screen sizes."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Flexibility and customization**: Configurable media and playback options allow developers to adapt the component to different content and interface requirements."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "value": "I focused on user control, recognition, feedback, responsive behavior, visual hierarchy, and predictable interaction while creating a package that can be integrated into larger applications."
+                }
+            ]
+        },
+        "images": [
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/goingThroughMedia.gif",
+                "alt": "A window showing the carousel being used, with a video in the main preview area and GIFs in the navigation buttons"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/scrollingExamples.gif",
+                "alt": "Scrolls through the examples of the carousel on the example/demo page"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/phoneScreen.gif",
+                "alt": "A phone screen showing the carousel being used."
+            }
+        ],
+        "affiliatedLinks": [
+            {
+                "label": "GitHub",
+                "link": "https://github.com/blobgoat/Button-Carousel"
+            },
+            {
+                "label": "NPM",
+                "link": "https://www.npmjs.com/package/button-carousel"
+            },
+            {
+                "label": "Demo",
+                "link": "https://blobgoat.github.io/Button-Carousel/"
+            }
+        ],
+        "skills": [
+            "Interactive Design",
+            "Motion Design",
+            "Responsive Design",
+            "Web Animation",
+            "TypeScript"
+        ]
     }
 ]

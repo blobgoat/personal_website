@@ -228,7 +228,7 @@
                 },
                 {
                     "type": "text",
-                    "value": "This project demonstrates my ability to create packages and design modular projects that can fit together into larger applications. It also shows my understanding of DOM manipulation, animation, and user interaction in web development."
+                    "value": "I created a package, something modular that can fit together into larger application. This project tested my knowledge of DOM manipulation, animation, and user interaction in web development."
                 }
             ]
         },
@@ -267,6 +267,94 @@
             "TypeScript",
             "npm",
             "DOM Manipulation",
+            "Animation",
+            "Web Development"
+        ]
+    },
+    {
+        "date": "2026-07-08T00:00:00Z",
+        "title": "Button Carousel",
+        "description": {
+            "type": "tailwind",
+            "content": [
+                {
+                    "type": "text",
+                    "value": "Button Carousel is a TypeScript npm package that innovates traditional carousel by supporting images, GIFs, and videos in both the main preview area and the navigation buttons."
+                },
+                {
+                    "type": "list",
+                    "style": "bullet",
+                    "items": [
+                        {
+                            "type": "text",
+                            "value": "**Reusable npm package**: Published as button-carousel, the package can be installed in frontend projects with zero runtime dependencies."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Flexible media support**: Supports images, GIFs, and videos as both full-size previews and interactive carousel buttons."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Configurable video playback**: Provides options for customizing video behavior, including playback settings for preview and navigation media."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Responsive container-based layout**: Accepts a user-provided container and automatically scales its preview and controls to fit the available space."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Animated navigation**: Implements interactive button controls and smooth transitions between carousel items."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Cross-browser styling**: Uses Autoprefixer to add the necessary vendor prefixes and improve CSS compatibility across browsers."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Complete publishing workflow**: Configured bundled build output, package exports, TypeScript declarations, local tarball testing, and npm publishing."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "value": "This project demonstrates my ability to design, build, test, and publish a modular frontend library that can integrate into larger applications. It strengthened my experience with TypeScript, responsive layouts, animation, media playback, package architecture, and interactive web development."
+                }
+            ]
+        },
+        "images": [
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/goingThroughMedia.gif",
+                "alt": "A window showing the carousel being used, with a video in the main preview area and GIFs in the navigation buttons"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/scrollingExamples.gif",
+                "alt": "Scrolls through the examples of the carousel on the example/demo page"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/buttonCarousel/phoneScreen.gif",
+                "alt": "A phone screen showing the carousel being used."
+            }
+        ],
+        "affiliatedLinks": [
+            {
+                "label": "GitHub",
+                "link": "https://github.com/blobgoat/Button-Carousel"
+            },
+            {
+                "label": "NPM",
+                "link": "https://www.npmjs.com/package/button-carousel"
+            },
+            {
+                "label": "Demo",
+                "link": "https://blobgoat.github.io/Button-Carousel/"
+            }
+        ],
+        "technologies": [
+            "TypeScript",
+            "npm",
             "Animation",
             "Web Development"
         ]
