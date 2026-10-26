@@ -2,6 +2,10 @@
 
 import { BottomInfoCard, RegularInfoCard, TopInfoCard } from "./components/infocard";
 import { homeBio } from "./components/utils";
+import React from "react";
+
+// stagger helper: style={stagger(n)} delays a .anim-fade-up element by n steps
+const stagger = (n: number) => ({ "--delay": `${n * 90}ms` } as React.CSSProperties);
 
 interface HomeProps {
   setCurrentPage: (page: string) => void;
@@ -47,12 +51,15 @@ const MainPanel = ({ setCurrentPage, setPageToCoding, setPageToResearch, setPage
 
 
   <div className="flex flex-col bg-[#D9D9D9] rounded-2xl text-[20px] leading-[100%]">
+    <div className="anim-fade-up" style={stagger(2)}>
     <TopInfoCard title="Coding:" handleClick={() => setPageToCoding(setCurrentPage)}>
       <ul className={`list-disc pl-6 ${leadingValue}`}>
         <li>Explore My Open Source Coding Projects!</li>
       </ul>
     </TopInfoCard>
+    </div>
 
+    <div className="anim-fade-up" style={stagger(3)}>
     <RegularInfoCard
       title="Research:"
       handleClick={() => setPageToResearch(setCurrentPage)}
@@ -83,7 +90,9 @@ const MainPanel = ({ setCurrentPage, setPageToCoding, setPageToResearch, setPage
         </li>
       </ul>
     </RegularInfoCard>
+    </div>
 
+    <div className="anim-fade-up" style={stagger(4)}>
     <RegularInfoCard title="Designer:" handleClick={() => setPageToDesign(setCurrentPage)}>
       <ul className={`list-disc pl-6 ${leadingValue}`}>
         <li>Figma Prototyping</li>
@@ -91,7 +100,9 @@ const MainPanel = ({ setCurrentPage, setPageToCoding, setPageToResearch, setPage
         <li>Posters and Presentations</li>
       </ul>
     </RegularInfoCard>
+    </div>
 
+    <div className="anim-fade-up" style={stagger(5)}>
     <BottomInfoCard title="Game Design:" handleClick={() => setPageToGameDesign(setCurrentPage)}>
       <ul className={`list-disc pl-6 ${leadingValue}`}>
         <li>Unyeilding Flapjack</li>
@@ -99,6 +110,7 @@ const MainPanel = ({ setCurrentPage, setPageToCoding, setPageToResearch, setPage
         <li>VR Game Development</li>
       </ul>
     </BottomInfoCard>
+    </div>
   </div>
 );
 
@@ -131,7 +143,7 @@ const imageAndBio = () => (
     {/* need to add a row */}
     <div className="flex flex-col items-center gap-6 md:gap-10 p-4 md:p-6">
       {/*photo*/}
-      <div className="w-48 h-48 md:w-56 md:h-56 rounded-lg overflow-hidden shadow-lg border border-gray-300">
+      <div className="w-48 h-48 md:w-56 md:h-56 rounded-lg overflow-hidden shadow-lg border border-gray-300 anim-fade-up" style={stagger(0)}>
         <img
           src="assets/images/photos/profile_picture.png"
           alt="Jacob Seaman cooking at a scenic overlook"
@@ -140,7 +152,7 @@ const imageAndBio = () => (
       </div>
       {/*bio*/}
 
-      <div className="text-center whitespace-pre-line text-sm md:text-[20px] leading-6 text-gray-800">
+      <div className="text-center whitespace-pre-line text-sm md:text-[20px] leading-6 text-gray-800 anim-fade-up" style={stagger(1)}>
         {homeBio}
       </div>
     </div>

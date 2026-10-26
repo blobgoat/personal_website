@@ -1,4 +1,11 @@
 import { useEffect, useRef, type JSX } from "react";
+import { Reveal, Typewriter, typewriterDuration, type TypeSegment } from "./components/animations";
+
+// Page title types out, then the first project card fades in once it's done
+const titleSegments: TypeSegment[] = [{ text: "Research Projects!" }];
+const TITLE_START_MS = 200;
+const TITLE_CHAR_MS = 55;
+const firstCardDelayMs = typewriterDuration(titleSegments, TITLE_START_MS, TITLE_CHAR_MS) + 150;
 import { BottomProjectInfoCard, RegularInfoTitleCard, RegularProjectInfoCard, TopProjectInfoCard } from "./components/projectInfoCard";
 import rawconfig from "./data/research_projects.json";
 import { typecheckProjects, type Project } from "./components/utils";
@@ -9,7 +16,7 @@ import type { ButtonCarouselInstance } from "button-carousel";
 export function Research() {
     return (
         <><div className="text-center text-[50px] font-['BreeSerif'] font-semibold pt-10 pb-5 leading-tight">
-            Research Projects!
+            <Typewriter segments={titleSegments} startDelayMs={TITLE_START_MS} charDelayMs={TITLE_CHAR_MS} />
         </div>
             <div className="w-full max-w-4xl mx-auto" >
                 <ResearchList />
@@ -25,14 +32,14 @@ function ResearchList() {
 
     const ResearchCardsList: JSX.Element[] = projects
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .map((project: Project) => (
-            <ResearchProjectCard key={project.title} project={project} />
+        .map((project: Project, i: number) => (
+            <ResearchProjectCard key={project.title} project={project} first={i === 0} />
         ));
 
     return (<ul className="list-disc list-inside">{ResearchCardsList}</ul>);
 }
 
-function ResearchProjectCard({ project }: { project: Project }) {
+function ResearchProjectCard({ project, first = false }: { project: Project; first?: boolean }) {
 
     if (!project.skills) {
         throw new Error("Project skills is undefined");
@@ -60,7 +67,7 @@ function ResearchProjectCard({ project }: { project: Project }) {
 
 
     return (
-        <div className="center">
+        <Reveal className="center" immediate={first} delayMs={first ? firstCardDelayMs : 0}>
             <TopProjectInfoCard title={project.title} date={project.date} handleClick={() => (project)} children={undefined} />
             <RegularInfoTitleCard title="Skills:" handleClick={() => (project)} >
                 {project.skills!.join(", ")}
@@ -73,6 +80,6 @@ function ResearchProjectCard({ project }: { project: Project }) {
             <BottomProjectInfoCard links={project.affiliatedLinks} handleClick={() => (project)} children={undefined} />
             {/* need to add a gap between each project card */}
             <div className="h-4"></div>
-        </div>
+        </Reveal>
     );
 }

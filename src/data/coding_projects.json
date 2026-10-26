@@ -138,7 +138,7 @@
             "content": [
                 {
                     "type": "text",
-                    "value": "I developed Collect Twirling Bits, a reusable TypeScript npm package that lets websites add interactive, collectible star bits to the page with minimal setup. The package exposes a simple createStarBits API that handles spawning, animation, collection, persistent scoring, and cleanup. I designed it so it could be installed into any frontend project as a lightweight visual interaction layer, while still allowing developers to customize spawn rate, maximum objects on screen, star size, animation speed, storage key, and whether star bits are allowed to appear over images."
+                    "value": "Under mentorship from Dr. Yao, I explored whether convolutional neural networks could predict gene expression in non-small cell lung cancer using only non-invasive CT scans, information that normally requires an invasive biopsy. I used a public radiogenomic dataset of 131 patients, pairing CT images from The Cancer Imaging Archive with RNA sequencing data from the Gene Expression Omnibus (Bakr et al., 2018)."
                 },
                 {
                     "type": "list",
@@ -146,21 +146,25 @@
                     "items": [
                         {
                             "type": "text",
-                            "value": "**Data pipeline**: Pipelined data from multiple sources, including mRNA expression datasets and histopathology image repositories to get it in a readable format for a CNN."
+                            "value": "**Data pipeline**: Filtered out genes with substantial missing data, kept the 100 highest-variance genes, log-transformed expression to reduce skew, and converted values to per-gene z-scores. For each patient, the 8 central CT slices were passed through a shared CNN and the predictions were averaged."
                         },
                         {
                             "type": "text",
-                            "value": "**Model Development**: Built and trained a neural network using TensorFlow to map mRNA data to corresponding histopathology images."
+                            "value": "**Iterative modeling**: Built PyTorch models for multi-gene regression, single-gene regression, three-class classification (under, normal, or overexpressed), and binary classification, changing approach based on what each experiment revealed."
                         },
                         {
                             "type": "text",
-                            "value": "**Evaluation**: Assessed model performance using metrics such as AUC and accuracy."
+                            "value": "**Evaluation**: Measured MSE and R² for regression and test-set AUC for classification, ranking per-gene models by validation loss with early stopping and train/validation loss tracking."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Diagnosing failures**: Found that regression performed no better than predicting the mean (R² of -0.05), and that perfect three-class scores came from skewed distributions where nearly every patient fell into one class, not from real predictive power."
                         }
                     ]
                 },
                 {
                     "type": "text",
-                    "value": "The project demonstrated the potential of machine learning in biomedical research, coming back with unexpectedly high positives on a limited (180 patient) dataset. ORA12, a gene which has an association according to the Human Protein Atlas, but is not fully understood in the context of lung cancer, had an AUC of 0.298 and an accuracy of 0.778. Much better results than anticipated, providing stronger evidence of ORA12's potential role as a biomarker. This suggests that my CNN model and methodology could aid basic research on cancer biomarkers."
+                    "value": "Binary classification (over vs. under-expressed) produced the strongest results. ORAI2 had the lowest validation loss of any gene and reached a test AUC of 0.78, suggesting CT imaging may carry a signal for its expression. ORAI2 is a calcium-channel gene that the Human Protein Atlas lists as expressed in lung cancer tissue and that recent work has linked to metastasis in other cancers, but its role in lung cancer is not yet understood. Because these results come from a small cohort and a single train/test split, next steps include more robust preprocessing, leave-one-out validation, identifying which image regions drive ORAI2 predictions, and collaborating with a biomedical scientist."
                 }
             ]
         },
@@ -168,26 +172,31 @@
             {
                 "type": "image",
                 "src": "assets/images/coding/CNN_predict_mRNA/top_10_genes.png",
-                "alt": "Training and validation loss graph over several epochs, some stopped early due to early stopping in place. Shows a decreasing trend in both training and validation loss."
+                "alt": "Training and validation loss curves for the top-ranked gene models across epochs. Most runs stopped early after a few epochs."
             },
             {
                 "type": "image",
                 "src": "assets/images/coding/CNN_predict_mRNA/top10genesTable.png",
-                "alt": "AUC results of the model, showing the top 10 genes with the highest AUC scores, along with their accuracy."
+                "alt": "Binary classification results per gene, sorted by validation loss (first number) with test-set AUC (second number). ORAI2 ranks first with a validation loss of 0.30 and a test AUC of 0.78."
             }
         ],
         "affiliatedLinks": [
             {
                 "label": "GitHub",
                 "link": "https://github.com/blobgoat/non-invasive-to-invasive-imagery"
+            },
+            {
+                "label": "Dataset Paper",
+                "link": "https://doi.org/10.1038/sdata.2018.202"
             }
         ],
         "technologies": [
             "Python",
-            "TensorFlow",
+            "PyTorch",
+            "CNNs",
             "Machine Learning",
             "Data Analysis",
-            "Data Pipelineing"
+            "Data Pipelining"
         ]
     },
     {
@@ -357,6 +366,247 @@
             "npm",
             "Animation",
             "Web Development"
+        ]
+    },
+    {
+        "date": "2026-07-28T00:00:00Z",
+        "title": "Palantir Foundry Custom Widgets",
+        "description": {
+            "type": "tailwind",
+            "content": [
+                {
+                    "type": "text",
+                    "value": "A collection of custom widgets for Palantir Foundry Workshop, built with React, TypeScript, and Palantir's Ontology SDK. Workshop's built-in widgets cover common cases, but these extend it with richer interaction and visual polish. Each widget is configured entirely through Workshop parameters, so app builders can customize them without touching code."
+                },
+                {
+                    "type": "list",
+                    "style": "bullet",
+                    "items": [
+                        {
+                            "type": "text",
+                            "value": "**Jolly Buttons**: A configurable button group supporting momentary and toggle buttons, radio-style selection, joined or spaced layouts, per-button colors, borders, and a registry of 200+ recolorable icons. Reports hover, press, and change events back to Workshop so buttons can drive the rest of an app."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Metric Card**: A KPI card with five interchangeable layouts (target bar, semicircle gauge, donut progress, CSAT rating, and sparkline), all driven by one shared, normalized parameter pipeline with performance zones and animated trend indicators."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Media Preview**: An icon display widget backed by an auto-generated asset registry, with shape backdrops, CSS-mask recoloring, hover/press animation, and \"did you mean\" suggestions for mistyped icon names."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**create-palantir-widget**: A Node.js scaffolding CLI that generates a new widget project with working architecture, Foundry configuration, and token setup in one command."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Working within platform limits**: Designed parameter schemas around Workshop's 50-parameter and 100-character limits, and backed each widget with Vitest unit tests."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "value": "This project strengthened my experience building reusable, configuration-driven UI components for an enterprise data platform, and writing documentation clear enough for non-developers configuring widgets inside Workshop."
+                }
+            ]
+        },
+        "images": [
+            {
+                "type": "image",
+                "src": "assets/images/coding/palantir_widgets/metric_card_variants.png",
+                "alt": "Metric Card widget variants: a horizontal target bar, semicircle gauge, donut progress ring, CSAT star rating, and revenue sparkline"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/jolly_buttons.gif",
+                "alt": "The Jolly Buttons widget in Workshop: buttons animate on hover and press, toggle on and off, and change color"
+            }
+        ],
+        "affiliatedLinks": [
+            {
+                "label": "Jolly Buttons",
+                "link": "https://github.com/blobgoat/custom-basic-widgets"
+            },
+            {
+                "label": "Metric Card",
+                "link": "https://github.com/blobgoat/metric-card"
+            },
+            {
+                "label": "Media Preview",
+                "link": "https://github.com/blobgoat/media-preview"
+            },
+            {
+                "label": "create-palantir-widget",
+                "link": "https://github.com/blobgoat/widget-cookie-cutter"
+            }
+        ],
+        "technologies": [
+            "TypeScript",
+            "React",
+            "Vite",
+            "Vitest",
+            "Palantir Foundry",
+            "Ontology SDK (OSDK)",
+            "Node.js CLI"
+        ]
+    },
+    {
+        "date": "2026-07-11T00:00:00Z",
+        "title": "Palantir Foundry: Application Development & AI Workflows",
+        "description": {
+            "type": "tailwind",
+            "content": [
+                {
+                    "type": "text",
+                    "value": "Over four weeks, I completed six Foundry courses and two Forward Deployed Engineer (FDE) GROW courses, applying the material through two end-to-end applications: an Order Management system and a Succession Control Tower."
+                },
+                {
+                    "type": "list",
+                    "style": "bullet",
+                    "items": [
+                        {
+                            "type": "text",
+                            "value": "**Data Engineering & Ontology**: Built data pipelines and modeled interconnected Order, Customer, and Product objects. Developed an open-source Python tool for generating configurable test datasets."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Application Development**: Built a Workshop order dashboard with interactive visualizations, synchronized filters, custom Vega charts, reusable modules, and permission-controlled actions."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**TypeScript & Automation**: Developed function-backed risk scoring, order prioritization, and batch actions that write changes across multiple objects."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Performance Optimization**: Used Foundry's Performance Profiler to identify bottlenecks and reduce widget load times through targeted optimizations."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**AI Workflows**: Integrated AI-generated order summaries and built an LLM pipeline to assess succession risk across roles, with weekly refreshes and explainable scores."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Executive Analytics & Deployment**: Built a seven-tab Succession Control Tower dashboard using dynamic object-set calculations to identify roles lacking ready successors. Packaged the application for Marketplace distribution and resolved installation and configuration issues."
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "value": "The FDE curriculum also covered client discovery, problem scoping, answer-first communication, and human oversight in AI automation. This experience led to my Palantir Foundry Custom Widgets project."
+                }
+            ]
+        },
+        "images": [
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/finished_order_dashboard.gif",
+                "alt": "The finished Order Dashboard in Workshop: a filter panel, an orders-per-region chart, and an order table, with an order's details opening in an overlay"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/vega_grouped_bar_chart.gif",
+                "alt": "A Vega grouped bar chart of order status by region, highlighting the selected region while the rest of the dashboard filters to match"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/escalate_order_action.gif",
+                "alt": "Selecting an order opens its detail view, where the Escalate Order button updates the order's status and the table reflects the change"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/risk_summary_cards.gif",
+                "alt": "Toggling between the table view and loop-layout risk summary cards, each card showing an order's priority and a Close button"
+            },
+            {
+                "type": "gif",
+                "src": "assets/images/coding/palantir_training/jolly_buttons_update.gif",
+                "alt": "Configuring the Jolly Buttons custom widget's region buttons, then using them in the Order Dashboard to filter the chart and table"
+            },
+            {
+                "type": "image",
+                "src": "assets/images/palantir certificate/certificate.jpeg",
+                "alt": "Palantir Learn Badge of Completion awarded to Jacob Seaman for the Foundry & AIP Builder Foundations course, issued July 15, 2026"
+            }
+        ],
+        "affiliatedLinks": [
+            {
+                "label": "Certificate",
+                "link": "https://verify.skilljar.com/c/ce783q2t8bon"
+            }
+        ],
+        "technologies": [
+            "Palantir Foundry",
+            "Workshop",
+            "Ontology",
+            "Pipeline Builder",
+            "AIP Logic",
+            "TypeScript",
+            "Python",
+            "Vega-Lite"
+        ]
+    },
+    {
+        "date": "2026-07-28T00:00:00Z",
+        "title": "Palantir Foundry Development — Boeing",
+        "description": {
+            "type": "tailwind",
+            "content": [
+                {
+                    "type": "text",
+                    "value": "Since July 2026, I've developed tools and applications within Boeing's Palantir-based development environment, focusing on AI-assisted developer productivity, ontology integrity, and data visualization."
+                },
+                {
+                    "type": "list",
+                    "style": "bullet",
+                    "items": [
+                        {
+                            "type": "text",
+                            "value": "**AI-Assisted Developer Tooling**: Built scripts and validation tools for AI coding workflows, including data-cleaning verification to detect incomplete or potentially truncated transformations and utilities for migrating custom widgets between repositories."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Architectural Guardrails**: Developed a custom linter that prevents custom functions from calling the OSDK directly, preserving object-set inputs as a fallback and enforcing platform design conventions."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Ontology Debugging & Data Integrity**: Investigated connectivity issues across three datasets caused by key-generation mutations and identified, documented, and resolved two duplication issues."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Custom React Widgets**: Developed three custom widgets using React to extend the platform's interface and functionality."
+                        },
+                        {
+                            "type": "text",
+                            "value": "**Data Modeling & Collaboration**: Organized ontology review meetings and built an ER diagram visualization application to support data-model exploration and onboarding for a senior data science engineer."
+                        }
+                    ]
+                }
+            ]
+        },
+        "images": [
+            {
+                "type": "image",
+                "src": "assets/images/boeing/Boeing_777_above_clouds,_crop.jpg",
+                "alt": "A Boeing 777-200 in Boeing's former house livery flying above the clouds",
+                "credit": {
+                    "text": "Photo by Boeing Dreamscape, via Wikimedia Commons",
+                    "href": "https://commons.wikimedia.org/wiki/File:Boeing_777_above_clouds,_crop.jpg",
+                    "license": "CC BY 2.0",
+                    "licenseHref": "https://creativecommons.org/licenses/by/2.0/",
+                    "blurb": "Boeing 777-200 (N7771) flying above the clouds, painted in the former Boeing livery.\nAuthor: Boeing Dreamscape (original photo, 6 April 2010: flickr.com/photos/boeingdreamscape/4584793965)\nModifications by Greg A L (27 January 2011): cropped, brightened, desaturated, and JPEG artifacts smoothed.\nDerived from: Boeing_777_in_then-Boeing_livery_K58552.jpg on Wikimedia Commons.\nNo further changes made for this site."
+                }
+            }
+        ],
+        "affiliatedLinks": [],
+        "technologies": [
+            "Palantir Foundry",
+            "Ontology",
+            "React",
+            "TypeScript",
+            "OSDK",
+            "Custom Linting",
+            "AI Coding Workflows",
+            "Data Modeling"
         ]
     }
 ]

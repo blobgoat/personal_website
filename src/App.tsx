@@ -1,11 +1,12 @@
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Home from "./Home";
 import { TabListWrapper } from "./components/tab";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Code } from "./Code";
 import { Research } from "./Research";
 import { Design } from "./Design";
 import { GameDevelopment } from "./GameDevelopment";
+import { Typewriter, typewriterDuration, type TypeSegment } from "./components/animations";
 import { createStarBits, type StarBitsApi, type StarBitsOptions } from "collect-twirling-bits"
 
 const starBitsConfig: StarBitsOptions = {
@@ -22,6 +23,24 @@ const twirlingBits: StarBitsApi = createStarBits(starBitsConfig);
 
 //this will start twirling bits animation, it should run concurrently
 twirlingBits.start();
+
+// Header name, typed out on first load
+const headerSegments: TypeSegment[] = [
+  { text: "var", className: "text-[#569CD6] mr-2" },
+  { text: "Jacob Seaman", className: "text-[#7FB3CB] mr-2" },
+  { text: ":", className: "text-white" },
+];
+// Social icons fade in one by one once the name has finished typing
+const iconsStartMs = typewriterDuration(headerSegments) + 150;
+const iconDelay = (i: number) => ({ "--delay": `${iconsStartMs + i * 90}ms` } as React.CSSProperties);
+
+// Social icon hover: pop up and brighten on hover/focus, squish when pressed
+const socialIconAnim =
+  "transition duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] " +
+  "group-hover:scale-125 group-hover:-translate-y-0.5 group-hover:brightness-125 group-hover:drop-shadow-[0_3px_4px_rgba(0,0,0,0.6)] " +
+  "group-focus-visible:scale-125 group-focus-visible:-translate-y-0.5 " +
+  "group-active:scale-95 group-active:translate-y-0 group-active:duration-75 " +
+  "motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:translate-y-0";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("Home");
@@ -92,14 +111,8 @@ function App() {
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => (setPageToHome(), window.scrollTo(0, 0))}
             >
-              <span className="font-['IBM Plex Mono'] text-[#569CD6] text-[18px] md:text-[30px]">
-                var
-              </span>
-              <h1 className="font-['IBM Plex Mono'] text-[#7FB3CB] text-[18px] md:text-[30px]">
-                Jacob Seaman
-              </h1>
-              <h1 className="font-['IBM Plex Mono'] text-white text-[18px] md:text-[30px]">
-                :
+              <h1 className="font-['IBM Plex Mono'] text-[18px] md:text-[30px]">
+                <Typewriter segments={headerSegments} caretClassName="text-white" />
               </h1>
             </div>
 
@@ -107,13 +120,14 @@ function App() {
               <a
                 href="mailto:jacobaaronseaman@gmail.com"
                 aria-label="Email"
-                className="flex items-center"
+                className="group flex items-center anim-fade-up rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4EC9B0]"
+                style={iconDelay(0)}
                 rel="noopener noreferrer"
               >
                 <img
                   src="assets/images/icons/email_big.png"
                   alt="Email"
-                  className="w-full h-full max-w-[24px] max-h-[24px]"
+                  className={`w-full h-full max-w-[24px] max-h-[24px] ${socialIconAnim}`}
                 />
               </a>
               <a
@@ -121,12 +135,13 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex items-center"
+                className="group flex items-center anim-fade-up rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4EC9B0]"
+                style={iconDelay(1)}
               >
                 <img
                   src="assets/images/icons/instagram_big.png"
                   alt="Instagram"
-                  className="w-full h-full max-w-[24px] max-h-[24px]"
+                  className={`w-full h-full max-w-[24px] max-h-[24px] ${socialIconAnim}`}
                 />
               </a>
               <a
@@ -134,12 +149,13 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex items-center"
+                className="group flex items-center anim-fade-up rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4EC9B0]"
+                style={iconDelay(2)}
               >
                 <img
                   src="assets/images/icons/linked_in_big.png"
                   alt="LinkedIn"
-                  className="w-full h-full max-w-[24px] max-h-[24px]"
+                  className={`w-full h-full max-w-[24px] max-h-[24px] ${socialIconAnim}`}
                 />
               </a>
               <a
@@ -147,12 +163,13 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="flex items-center"
+                className="group flex items-center anim-fade-up rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4EC9B0]"
+                style={iconDelay(3)}
               >
                 <img
                   src="assets/images/icons/github_big.png"
                   alt="GitHub"
-                  className="w-full h-full max-w-[24px] max-h-[24px]"
+                  className={`w-full h-full max-w-[24px] max-h-[24px] ${socialIconAnim}`}
                 />
               </a>
             </nav>
@@ -180,6 +197,8 @@ function App() {
       {/* Routes */}
       <div className="min-h-screen flex justify-center">
         <div className="w-full max-w-4xl px-4">
+          {/* keyed by route so each page fades in when you switch tabs */}
+          <div key={location.pathname} className="anim-page">
           <Routes>
             <Route
               path="/"
@@ -220,6 +239,7 @@ function App() {
               }
             />
           </Routes>
+          </div>
         </div>
       </div>
 

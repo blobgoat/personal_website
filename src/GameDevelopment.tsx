@@ -1,4 +1,11 @@
 import { useEffect, useRef, type JSX } from "react";
+import { Reveal, Typewriter, typewriterDuration, type TypeSegment } from "./components/animations";
+
+// Page title types out, then the first project card fades in once it's done
+const titleSegments: TypeSegment[] = [{ text: "Game Development!" }];
+const TITLE_START_MS = 200;
+const TITLE_CHAR_MS = 55;
+const firstCardDelayMs = typewriterDuration(titleSegments, TITLE_START_MS, TITLE_CHAR_MS) + 150;
 //import ProjectCarousel from "./components/projectCarousel";
 import { BottomProjectInfoCard, RegularInfoTitleCard, RegularProjectInfoCard, TopProjectInfoCard } from "./components/projectInfoCard";
 import rawconfig from "./data/game_design_projects.json";
@@ -10,7 +17,7 @@ import type { ButtonCarouselInstance } from "button-carousel";
 export function GameDevelopment() {
     return (
         <><div className="text-center text-[50px] font-['BreeSerif'] font-semibold pt-10 pb-5 leading-tight">
-            Game Development!
+            <Typewriter segments={titleSegments} startDelayMs={TITLE_START_MS} charDelayMs={TITLE_CHAR_MS} />
         </div>
             <div className="w-full max-w-4xl mx-auto" >
                 <GameDevelopmentList />
@@ -26,14 +33,14 @@ function GameDevelopmentList() {
 
     const CodingCardsList: JSX.Element[] = projects
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .map((project: Project) => (
-            <GameDevelopmentProjectCard key={project.title} project={project} />
+        .map((project: Project, i: number) => (
+            <GameDevelopmentProjectCard key={project.title} project={project} first={i === 0} />
         ));
 
     return (<ul className="list-disc list-inside">{CodingCardsList}</ul>);
 }
 
-function GameDevelopmentProjectCard({ project }: { project: Project }) {
+function GameDevelopmentProjectCard({ project, first = false }: { project: Project; first?: boolean }) {
     if (!project.skills) {
         throw new Error("Project skills is undefined");
     }
@@ -60,7 +67,7 @@ function GameDevelopmentProjectCard({ project }: { project: Project }) {
 
 
     return (
-        <div className="center">
+        <Reveal className="center" immediate={first} delayMs={first ? firstCardDelayMs : 0}>
             <TopProjectInfoCard title={project.title} date={project.date} handleClick={() => (project)} children={undefined} />
             <RegularInfoTitleCard title="Skills:" handleClick={() => (project)} >
                 {project.skills.join(", ")}
@@ -73,6 +80,6 @@ function GameDevelopmentProjectCard({ project }: { project: Project }) {
             <BottomProjectInfoCard links={project.affiliatedLinks} handleClick={() => (project)} children={undefined} />
             {/* need to add a gap between each project card */}
             <div className="h-4"></div>
-        </div>
+        </Reveal>
     );
 }

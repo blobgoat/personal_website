@@ -34,3 +34,82 @@
   position: relative;
   z-index: 1;
 }
+
+/* ===================== Animations ===================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    /* "none" (not translateY(0)) so finished elements don't trap position:fixed children */
+    transform: none;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* One-shot fade-up on mount. Stagger with style={{ "--delay": "120ms" }} */
+.anim-fade-up {
+  animation: fade-up 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+}
+
+/* Page transition when switching tabs (wrapper is keyed by route) */
+.anim-page {
+  animation: fade-up 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal — toggled by the <Reveal> component */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Typewriter caret: zero-width so text never shifts */
+.type-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.1em;
+}
+
+.type-caret::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: currentColor;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .anim-fade-up,
+  .anim-page {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

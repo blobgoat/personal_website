@@ -116,10 +116,18 @@ const Tab = React.forwardRef<HTMLButtonElement, TabProps>(function Tab(
                 } as React.CSSProperties}
                 className={`
                     w-full h-full
-        rounded-md font-medium transition
+        rounded-md font-medium
         ${tabText + '\n'}
         bg-[var(--tab-bg)] ${isActive ? "shadow-[inset_0_4px_4px_0_rgba(0,0,0,0.25)] ring-inset ring-1 ring-black/10" : ""} hover:bg-[var(--tab-hover)]/50
-        ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+        ${disabled ? "opacity-50 cursor-not-allowed" : `
+        transition duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)]
+        hover:scale-105 hover:shadow-[0_6px_12px_-2px_rgba(0,0,0,0.35)]
+        focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-[#4EC9B0] focus-visible:outline-offset-2
+        active:scale-95 active:translate-y-0.5 active:brightness-90
+        active:shadow-[inset_0_6px_10px_0_rgba(0,0,0,0.45)]
+        active:duration-75 active:ease-out
+        motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100
+        cursor-pointer`}
         ${className}
       `}
                 {...rest}
@@ -132,11 +140,15 @@ const Tab = React.forwardRef<HTMLButtonElement, TabProps>(function Tab(
 
 export function TabList({ currentPage, onSelect, setPageToResearch, setPageToCoding, setPageToDesign, setPageToHome, setPageToGameDesign }: { currentPage: string; onSelect: (label: string) => void; setPageToResearch: (setCurrentPage: (page: string) => void) => void; setPageToCoding: (setCurrentPage: (page: string) => void) => void; setPageToDesign: (setCurrentPage: (page: string) => void) => void; setPageToHome: (setCurrentPage: (page: string) => void) => void; setPageToGameDesign: (setCurrentPage: (page: string) => void) => void; }) {
     return (
-        <div role="tablist" aria-label="Example" className="flex w-full h-full gap-2 md:gap-10 flex-nowrap justify-center">
-            {labels.map((label) => (
-                <div className="flex-grow">
+        <div role="tablist" aria-label="Example" className="flex w-full h-full gap-2 md:gap-10 flex-nowrap justify-center px-2">
+            {labels.map((label, i) => (
+                // tabs fade up one after another on first load
+                <div
+                    key={label}
+                    className="flex-grow anim-fade-up"
+                    style={{ "--delay": `${150 + i * 80}ms` } as React.CSSProperties}
+                >
                     <Tab
-                        key={label}
                         active={currentPage === label}                // controlled
                         onActiveChange={() => currentPage !== label ? onSelect(label) : onSelect("Home")}  // will switch to home if clicked again
                         setPageToResearch={setPageToResearch}
